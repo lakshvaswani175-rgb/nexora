@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Explore Beyond Imagination</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+:root{--bg:#070817;--panel:#10152d;--cyan:#4deeff;--purple:#a78bfa;--white:#f4f7ff;--muted:#aab3d1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 10%,#25205a 0,transparent 28%),radial-gradient(circle at 10% 50%,#102c4c 0,transparent 30%),var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 55%),radial-gradient(1px 1px at 80px 120px,#fff 50%,transparent 55%),radial-gradient(1px 1px at 160px 60px,#fff 50%,transparent 55%);background-size:210px 170px;z-index:-1}
+header{position:sticky;top:0;z-index:10;background:#080a1be8;backdrop-filter:blur(15px);border-bottom:1px solid #27315b;padding:15px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font:800 1.35rem Orbitron,sans-serif;letter-spacing:3px;color:var(--cyan);text-shadow:0 0 16px #4deeff88}.logo span{color:#fff}
+nav{display:flex;gap:23px}nav a{color:#dce5ff;text-decoration:none;font-size:.9rem}nav a:hover{color:var(--cyan)}
+.hero{min-height:80vh;padding:95px 8% 70px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px}
+.eyebrow{color:var(--cyan);letter-spacing:4px;font-size:.78rem;font-weight:700}.hero h1{font:800 clamp(3rem,8vw,6.2rem)/1.05 Orbitron,sans-serif;margin:18px 0;background:linear-gradient(100deg,#fff 15%,var(--cyan),var(--purple));-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:1.1rem;line-height:1.8;max-width:590px}
+.btn{display:inline-block;border:0;border-radius:30px;padding:13px 22px;background:linear-gradient(100deg,var(--cyan),#9b8cff);color:#08101f;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 0 25px #4deeff44;margin:10px 8px 0 0}.btn.secondary{background:transparent;color:var(--cyan);border:1px solid #4deeff88;box-shadow:none}
+.orbit{height:360px;display:grid;place-items:center;position:relative}.planet{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#a9faff,#3c73c9 35%,#32205f 70%,#090b20);box-shadow:0 0 45px #4deeff77, inset -25px -20px 40px #060817;animation:float 5s ease-in-out infinite}.ring{position:absolute;width:340px;height:100px;border:2px solid #9d8bff99;border-radius:50%;transform:rotate(-22deg);box-shadow:0 0 20px #a78bfa66}.orbit:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan);top:55px;right:65px}
+@keyframes float{50%{transform:translateY(-15px)}}section{padding:65px 8%}.section-head{text-align:center;margin-bottom:35px}.section-head small{color:var(--cyan);letter-spacing:3px}.section-head h2{font:700 clamp(1.8rem,4vw,2.8rem) Orbitron,sans-serif;margin:12px 0}.section-head p{color:var(--muted)}
+.intro{max-width:900px;margin:auto;background:#111832cc;border:1px solid #34416e;border-radius:22px;padding:28px;line-height:1.8;color:#cbd5f3;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(145deg,#141c39,#0d1128);border:1px solid #2d3b68;border-radius:18px;padding:23px;transition:.25s;position:relative;overflow:hidden}.card:hover{transform:translateY(-7px);border-color:var(--cyan);box-shadow:0 12px 35px #4deeff18}.card .num{font:700 .75rem Orbitron;color:var(--cyan);letter-spacing:2px}.card .emoji{font-size:2.2rem;margin:12px 0}.card h3{font:600 1.05rem Orbitron;line-height:1.5}.card p{color:var(--muted);line-height:1.65;font-size:.92rem}.card button{background:none;border:0;color:var(--cyan);font-weight:700;cursor:pointer;padding:8px 0}
+.detail{display:none;margin-top:25px;padding:25px;border:1px solid #4deeff88;background:#101a35;border-radius:18px;line-height:1.7}.detail.show{display:block}.detail h3{font-family:Orbitron;color:var(--cyan)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:20px}.tool{background:#111832;border:1px solid #2d3b68;border-radius:20px;padding:25px}.tool h3{font-family:Orbitron}.tool p{color:var(--muted);line-height:1.6}.question{font-weight:700;margin:18px 0}.answers{display:grid;gap:9px}.answers button{padding:11px 14px;border:1px solid #45537f;border-radius:10px;background:#0b1025;color:white;text-align:left;cursor:pointer}.answers button:hover{border-color:var(--cyan)}.feedback{min-height:28px;color:var(--cyan);margin-top:12px;font-weight:700}
+footer{text-align:center;padding:35px 15px;border-top:1px solid #27315b;color:var(--muted)}footer strong{color:var(--cyan);font-family:Orbitron}
+@media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center;padding-top:65px}.hero p{margin:auto}.orbit{height:280px}.planet{width:175px;height:175px}.ring{width:270px;height:80px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){header{padding:13px 5%;flex-wrap:wrap;gap:12px}nav{gap:13px;flex-wrap:wrap}nav a{font-size:.78rem}.grid,.tools{grid-template-columns:1fr}section{padding:50px 6%}.hero{padding-left:6%;padding-right:6%}}
+</style>
+</head>
+<body>
+<header><div class="logo">NEX<span>ORA</span></div><nav><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#games">Play & Learn</a></nav></header>
+<main>
+<section class="hero" id="home">
+<div><div class="eyebrow">THE FUTURE STARTS HERE</div><h1>NEXORA</h1><p>Explore Beyond Imagination. Discover creative ideas, smart technology and exciting projects built by curious minds.</p><a class="btn" href="#projects">Explore Projects</a><a class="btn secondary" href="#about">Discover NEXORA</a></div>
+<div class="orbit"><div class="ring"></div><div class="planet"></div></div>
+</section>
+<section id="about"><div class="section-head"><small>ABOUT THE EXHIBITION</small><h2>Ideas That Shape Tomorrow</h2></div><div class="intro"><b>Welcome to NEXORA!</b><br>This is a space to explore science, robotics and technology through interesting working models and interactive activities. Every project starts with a question, grows through creativity and becomes a chance to learn something new.</div></section>
+<section id="projects"><div class="section-head"><small>INNOVATION ZONE</small><h2>Our Featured Projects</h2><p>Select any project to learn how it works.</p></div>
+<div class="grid" id="projectGrid">
+<article class="card"><div class="num">PROJECT 01</div><div class="emoji">🦯</div><h3>Arduino Uno Smart Walking Stick</h3><p>A model that uses a sensor to detect nearby obstacles and give an alert.</p><button onclick="showProject(0)">Explore project →</button></article>
+<article class="card"><div class="num">PROJECT 02</div><div class="emoji">🕵️</div><h3>Fraud Detection Game</h3><p>Learn how to spot suspicious messages and make safer online choices.</p><button onclick="showProject(1)">Explore project →</button></article>
+<article class="card"><div class="num">PROJECT 03</div><div class="emoji">🧠</div><h3>Robotics Quiz</h3><p>Test your knowledge about robots, sensors and automation.</p><button onclick="showProject(2)">Explore project →</button></article>
+<article class="card"><div class="num">PROJECT 04</div><div class="emoji">🤖</div><h3>Light Following Robot</h3><p>A robot model that moves towards a brighter light source using sensors.</p><button onclick="showProject(3)">Explore project →</button></article>
+<article class="card"><div class="num">PROJECT 05</div><div class="emoji">☀️</div><h3>Smart Solar Panel</h3><p>A model that demonstrates how solar energy can be used efficiently.</p><button onclick="showProject(4)">Explore project →</button></article>
+<article class="card"><div class="num">PROJECT 06</div><div class="emoji">💬</div><h3>Fact-Telling Robot</h3><p>A robot concept that shares interesting facts through programmed responses.</p><button onclick="showProject(5)">Explore project →</button></article>
+<article class="card"><div class="num">PROJECT 07</div><div class="emoji">🏙️</div><h3>Smart City</h3><p>Explore how technology can help make cities safer, cleaner and more efficient.</p><button onclick="showProject(6)">Explore project →</button></article>
+</div><div class="detail" id="projectDetail" aria-live="polite"><h3 id="detailTitle"></h3><p id="detailText"></p><b>Key idea:</b> <span id="detailKey"></span></div>
+<p style="text-align:center;color:#aab3d1;font-size:.85rem;margin-top:20px">Note: The smart walking stick shown here is an educational model, not a certified mobility aid.</p>
+</section>
+<section id="games"><div class="section-head"><small>INTERACTIVE LAB</small><h2>Play, Think & Learn</h2><p>Try these mini activities!</p></div>
+<div class="tools">
+<div class="tool"><h3>🛡️ Fraud Detection Game</h3><p>Read the situation and choose the safest response.</p><div class="question" id="fraudQuestion"></div><div class="answers" id="fraudAnswers"></div><div class="feedback" id="fraudFeedback"></div><button class="btn secondary" onclick="nextFraud()">Next situation</button></div>
+<div class="tool"><h3>🤖 Robotics Quiz</h3><p>Answer a few questions and test your robotics knowledge.</p><div class="question" id="quizQuestion"></div><div class="answers" id="quizAnswers"></div><div class="feedback" id="quizFeedback"></div><button class="btn secondary" onclick="nextQuiz()">Next question</button></div>
+</div></section>
+</main><footer><strong>NEXORA</strong><br>Explore Beyond Imagination<br><small>Science • Technology • Creativity</small></footer>
+<script>
+const projects=[
+["Arduino Uno Smart Walking Stick","This educational model uses an Arduino Uno board as its controller. A distance sensor checks whether an object is nearby. If an obstacle is detected, the board can activate an alert such as a buzzer.","Arduino reads the sensor and controls the alert. This classroom model is not a certified mobility aid."],
+["Fraud Detection Game","This activity teaches people to pause and check before responding to suspicious online messages. It focuses on warning signs such as unknown links, urgent demands and requests for private information.","Think before you click. Never share passwords or one-time codes."],
+["Robotics Quiz","A short quiz that checks basic knowledge of robots, sensors, motors and programming. It makes learning about robotics fun and interactive.","Robots follow instructions created by people."],
+["Light Following Robot","This model uses light sensors to compare light levels. A controller can use the readings to guide the robot towards a brighter area.","Light sensors help a robot respond to its surroundings."],
+["Smart Solar Panel","This project demonstrates how solar panels convert sunlight into electrical energy. A smart setup can also show how panel direction affects the amount of light received.","Solar energy is a renewable source of energy."],
+["Fact-Telling Robot","This robot concept is programmed with a collection of interesting facts. When a user selects a topic or presses a button, it displays or speaks a stored fact.","A programmed robot can share information when it receives a command."],
+["Smart City","A smart city uses technology and data to improve services such as street lighting, traffic management, waste collection and public safety.","Technology can help cities use resources more efficiently."]
+];
+function showProject(i){document.getElementById('detailTitle').textContent=projects[i][0];document.getElementById('detailText').textContent=projects[i][1];document.getElementById('detailKey').textContent=projects[i][2];const d=document.getElementById('projectDetail');d.classList.add('show');d.scrollIntoView({behavior:'smooth',block:'nearest'});}
+const fraud=[
+{q:"You receive a message saying you won a prize. It asks you to click an unknown link and enter your password. What should you do?",a:["Click the link quickly","Ignore it and tell a trusted adult","Send your password"],correct:1,why:"Correct! Unexpected prizes and password requests are warning signs. Do not open suspicious links."},
+{q:"A person you do not know asks for your one-time password (OTP). What is safest?",a:["Share it with them","Post it online","Never share it"],correct:2,why:"Correct! Keep OTPs and passwords private, even if someone claims to be from a company."},
+{q:"A message pressures you to act immediately and says your account will be closed. What should you do?",a:["Pause and check through the official app or website","Reply with personal details","Forward it to everyone"],correct:0,why:"Correct! Urgent pressure can be a warning sign. Check using an official channel."}
+];let fraudIndex=0;
+function renderFraud(){let x=fraud[fraudIndex];document.getElementById('fraudQuestion').textContent=x.q;document.getElementById('fraudFeedback').textContent='';document.getElementById('fraudAnswers').innerHTML='';x.a.forEach((a,i)=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>{document.getElementById('fraudFeedback').textContent=i===x.correct?x.why:"Not quite. "+x.why;[...document.querySelectorAll('#fraudAnswers button')].forEach(v=>v.disabled=true)};document.getElementById('fraudAnswers').appendChild(b)})}
+function nextFraud(){fraudIndex=(fraudIndex+1)%fraud.length;renderFraud()}
+const questions=[
+{q:"Which part of a robot can detect distance?",a:["Sensor","Wheel","Battery cover"],c:0,why:"A distance sensor detects how near an object is."},
+{q:"What is the main job of a motor in a robot?",a:["Store a story","Create movement","Measure colour"],c:1,why:"A motor helps create movement."},
+{q:"What does a program give a robot?",a:["Instructions","Food","Sunlight"],c:0,why:"A program contains instructions for the robot."},
+{q:"Which energy source does a solar panel use?",a:["Coal","Sunlight","Petrol"],c:1,why:"Solar panels use energy from sunlight."}
+];let quizIndex=0,quizScore=0,quizDone=false;
+function renderQuiz(){let x=questions[quizIndex];document.getElementById('quizQuestion').textContent=x.q;document.getElementById('quizFeedback').textContent='';document.getElementById('quizAnswers').innerHTML='';x.a.forEach((a,i)=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>{if(b.disabled)return;[...document.querySelectorAll('#quizAnswers button')].forEach(v=>v.disabled=true);if(i===x.c){quizScore++;document.getElementById('quizFeedback').textContent="Correct! "+x.why}else{document.getElementById('quizFeedback').textContent="Good try! "+x.why}};document.getElementById('quizAnswers').appendChild(b)})}
+function nextQuiz(){if(quizDone){quizIndex=0;quizScore=0;quizDone=false;renderQuiz();return}if(quizIndex<questions.length-1){quizIndex++;renderQuiz()}else{quizDone=true;document.getElementById('quizQuestion').textContent="Quiz complete! Your score: "+quizScore+" / "+questions.length;document.getElementById('quizAnswers').innerHTML='';document.getElementById('quizFeedback').textContent="Press Next question to play again."}}
+renderFraud();renderQuiz();
+</script>
+</body></html>
